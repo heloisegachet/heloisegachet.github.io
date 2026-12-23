@@ -1,6 +1,6 @@
 .teaching-item {
-    width: 50%;
-    margin: 40px auto;
+    width: 75%;
+    margin: 10px auto;
 }
 
 .teaching-item:not(:last-child) {

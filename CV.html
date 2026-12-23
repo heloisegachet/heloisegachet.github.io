@@ -29,9 +29,9 @@
     <nav class="site-nav">
         <a href="index.html" class="">About</a>
         <span class="separator">|</span>
-        <a href="CV.html" class="">CV</a>
+        <a href="CV.html" class="active">CV</a>
         <span class="separator">|</span>
-        <a href="talks.html" class="active">Talks</a>
+        <a href="talks.html" class="">Talks</a>
         <span class="separator">|</span>
         <a href="publications.html" class="">Publications</a>
         <span class="separator">|</span>
@@ -42,6 +42,41 @@
 </header>
 
 <main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const sections = document.querySelectorAll(".cv-section");
+    const links = document.querySelectorAll("a.cv-section-link");
+    const OFFSET = 260; // un peu plus que le scroll-margin-top (250px)
+
+    function highlightCurrentSection() {
+        if (!sections.length) return;
+
+        let currentSectionId = sections[0].id;
+
+        // On garde la dernière section dont le haut a passé la ligne OFFSET
+        sections.forEach((section) => {
+            if (section.getBoundingClientRect().top <= OFFSET) {
+                currentSectionId = section.id;
+            }
+        });
+
+        // En bas de page, on force la dernière section
+        const scrollBottom = window.innerHeight + window.scrollY;
+        if (window.scrollY > 0 && scrollBottom >= document.documentElement.scrollHeight - 2) {
+            currentSectionId = sections[sections.length - 1].id;
+        }
+
+        links.forEach((link) => {
+            link.classList.toggle("active", link.hash === "#" + currentSectionId);
+        });
+    }
+
+    window.addEventListener("scroll", highlightCurrentSection, { passive: true });
+    window.addEventListener("resize", highlightCurrentSection);
+    highlightCurrentSection(); // état correct dès le chargement
+});
+</script>
+
 <div class="cv-page-container">
     <div class="cv-left-column">
             <p><a href="#experience" class="cv-section-link">Experience</a></p>
@@ -55,7 +90,7 @@
                 <div class="cv-item-date">Nov. 2023--2026</div>
                 <div class="cv-item-content">
                     <div class="cv-item-title">PhD</div>
-                    <div class="cv-item-place"><a href=https://cermics-lab.enpc.fr target="_blank">CERMICS</a>, ENPC, CNRS, Institut Polytechnique de Paris, Marne-la-Vallée, France</div>
+                    <div class="cv-item-place"><a href=https://cermics-lab.enpc.fr target="_blank">CERMICS</a>, ENPC, CNRS, Institut Polytechnique de Paris, Champs-sur-Marne, France</div>
                     <div class="cv-item-place"><a href=https://www.groupe-sncf.com target="_blank">SNCF</a>, Saint-Denis, France</div>
                     <div class="cv-item-people">Frédéric Meunier (CERMICS), Juliette Pouzet (SNCF)</div>
                     <ul>
@@ -171,20 +206,6 @@
         </section>
     </div>
 </div>
-
-<script>
-window.addEventListener("scroll", function () {
-    const sections = document.querySelectorAll(".cv-section");
-    let currentSectionId = "";
-
-    sections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top < 150 && rect.bottom > 150) {
-            currentSectionId = section.id;
-        }
-    });
-});
-</script>
 
 </main>
 

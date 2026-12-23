@@ -1,10 +1,10 @@
 .publication-item {
     display: flex;           /* Active Flexbox */
-    width: 50%;
-    margin: 40px auto;
+    width: 90%;
+    margin: 10px auto;
     display: grid;
-    grid-template-columns: 16% 84%;
-    gap: 5px;
+    grid-template-columns: 80% 20%;
+    gap: 2px;
 }
 
 .publication-item:not(:last-child) {
@@ -16,24 +16,26 @@
 
 /* Colonne gauche */
 .publication-image {
-    max-width: 80%;      /* largeur maximale */
-    max-height: 130px;     /* hauteur maximale */
+    flex: 1;                 /* Prend tout l’espace restant */
+    max-width: 88%;      /* largeur maximale */
+    max-height: 200px;     /* hauteur maximale */
     width: auto;           /* conserve les proportions */
     height: auto;          /* idem */
     margin: auto;
-    padding-left: 40px;
+    padding-left: 5px;
+    overflow-y: auto;        /* Scroll si trop de contenu */
 }
 
 /* Colonne droite (contenu) */
 .publication-details {
-    flex: 1;                 /* Prend tout l’espace restant */
-    padding-left: 40px;
-    overflow-y: auto;        /* Scroll si trop de contenu */
+    max-width: 80%;      /* largeur maximale */
+    padding-left: 5px;
+    overflow-x: auto;        /* Scroll si trop de contenu */
 }
 
 .publication-details-without-image {
-    width: 625%;           /* conserve les proportions */
-    padding-left: 40px;
+    width: 125%;           /* conserve les proportions */
+    padding-left: 5px;
 }
 
 .publication-title {

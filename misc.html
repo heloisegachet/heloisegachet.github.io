@@ -31,17 +31,51 @@
         <span class="separator">|</span>
         <a href="CV.html" class="">CV</a>
         <span class="separator">|</span>
-        <a href="talks.html" class="active">Talks</a>
+        <a href="talks.html" class="">Talks</a>
         <span class="separator">|</span>
         <a href="publications.html" class="">Publications</a>
         <span class="separator">|</span>
         <a href="teaching.html" class="">Teaching</a>
         <span class="separator">|</span>
-        <a href="misc.html" class="">Miscellaneous</a>
+        <a href="misc.html" class="active">Miscellaneous</a>
     </nav>
 </header>
 
 <main>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const sections = document.querySelectorAll(".event-section");
+        const links = document.querySelectorAll("a.event-section-link");
+        const OFFSET = 260; // un peu plus que le scroll-margin-top (250px)
+
+        function highlightCurrentSection() {
+            if (!sections.length) return;
+
+            let currentSectionId = sections[0].id;
+
+            // On garde la dernière section dont le haut a passé la ligne OFFSET
+            sections.forEach((section) => {
+                if (section.getBoundingClientRect().top <= OFFSET) {
+                    currentSectionId = section.id;
+                }
+            });
+
+            // En bas de page, on force la dernière section
+            const scrollBottom = window.innerHeight + window.scrollY;
+            if (window.scrollY > 0 && scrollBottom >= document.documentElement.scrollHeight - 2) {
+                currentSectionId = sections[sections.length - 1].id;
+            }
+
+            links.forEach((link) => {
+                link.classList.toggle("active", link.hash === "#" + currentSectionId);
+            });
+        }
+
+        window.addEventListener("scroll", highlightCurrentSection, { passive: true });
+        window.addEventListener("resize", highlightCurrentSection);
+        highlightCurrentSection(); // état correct dès le chargement
+    });
+    </script>
 
     <div class="event-page-container">
         <div class="event-left-column">
@@ -112,7 +146,7 @@
                     <div class="event-conference"><a href="https://monudi.com/pitchs-denfer-decouvrez-les-trois-laureats-de-la-deuxieme-edition/" target="_blank">Pitch d'En...fer</a></div>
                     <div class="event-place">Saint-Denis, France</div> 
                     <div class="event-date">Dec. 4, 2025</div>
-                    <div class="presentation-title">6-minute presentation to a non-scientific audience on railway-related PhD research</div>
+                    <div class="presentation-title">6-minutes presentation to a non-scientific audience on railway-related PhD research</div>
                 </div>
                 <div class="event-item">
                     <div class="event-conference"><a href="https://www.fetedelascience.fr/retards-de-vol-et-si-l-ia-trouvait-la-solution" target="_blank">Fête de la Science</a></div>

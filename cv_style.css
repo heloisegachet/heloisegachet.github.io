@@ -1,24 +1,23 @@
 /* === Contenu du CV === */
 .cv-page-container {
-    width: 50%;
+    width: 75%;
     margin: 40px auto;
     display: grid;
-    grid-template-columns: 15% 85%;
+    grid-template-columns: 12% 88%;
     gap: 5px;
+    align-items: start;
 }
 
 /* Colonne gauche */
 .cv-left-column {
-    width: 40%;            /* Largeur fixe */
+    width: 100%;
     position: sticky;
-    top: 20px; /* distance depuis le haut de la fenêtre */
+    top: 250px; /* à ajuster : hauteur de votre en-tête fixe + 20px */
 }
 
 /* Colonne droite (contenu) */
 .cv-right-column {
-    flex: 1;                 /* Prend tout l’espace restant */
     padding: 40px;
-    overflow-y: auto;        /* Scroll si trop de contenu */
 }
 
 a.cv-section-link {
@@ -45,10 +44,16 @@ a.cv-section-link:hover {
     text-decoration: underline;
 }
 
+a.cv-section-link.active {
+    color: #EF6F6C;
+    text-decoration: underline;
+}
+
 .cv-section {
     padding: 6px 12px;
     border-radius: 6px;
     background-color: #FCF9EE;
+    scroll-margin-top: 250px;
 }
 
 
